@@ -3,13 +3,14 @@ const input = ref('')
 const loading = ref(false)
 
 const { model } = useModels()
+const api = useApi()
 
 async function createChat(prompt: string) {
   input.value = prompt
   loading.value = true
-  const chat = await $fetch('/api/chats', {
+  const chat = await api('chats/', {
     method: 'POST',
-    body: { input: prompt }
+    body: { message: prompt }
   })
 
   refreshNuxtData('chats')

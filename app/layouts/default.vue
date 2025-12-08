@@ -25,12 +25,13 @@ const { data: chats, refresh: refreshChats } = await useFetch('/api/chats', {
     createdAt: chat.createdAt
   }))
 })
+const api = useApi()
 
 onNuxtReady(async () => {
   const first10 = (chats.value || []).slice(0, 10)
   for (const chat of first10) {
     // prefetch the chat and let the browser cache it
-    await $fetch(`/api/chats/${chat.id}`)
+    await api(`/api/chats/${chat.id}`, {method: 'GET'})
   }
 })
 
@@ -61,7 +62,7 @@ async function deleteChat(id: string) {
     return
   }
 
-  await $fetch(`/api/chats/${id}`, { method: 'DELETE' })
+  await api(`/api/chats/${id}`, { method: 'DELETE' })
 
   toast.add({
     title: 'Chat deleted',
@@ -108,7 +109,7 @@ defineShortcuts({
       <template #default="{ collapsed }">
         <div class="flex flex-col gap-1.5">
           <UButton
-            v-bind="collapsed ? { icon: 'i-lucide-plus' } : { label: 'New chat' }"
+            v-bind="collapsed ? { icon: 'i-lucide-plus' } : { label: 'New chat----' }"
             variant="soft"
             block
             to="/"
